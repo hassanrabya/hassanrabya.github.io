@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rabya Hassan — Cybersecurity / SOC Analyst</title>
+<meta name="description" content="Rabya Hassan — SOC L1 Intern & Cybersecurity Student. Threat monitoring, Wazuh/Elastic, vulnerability assessment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0D1117;
+    --panel: #161B22;
+    --panel-2: #10141A;
+    --line: #2A313C;
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --dim: #4D5561;
+    --cyan: #58A6FF;
+    --cyan-dim: #1F3B5C;
+    --amber: #D29922;
+    --red: #F85149;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+    background-position: -1px -1px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  .wrap{ max-width: 1040px; margin:0 auto; padding: 0 28px; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(10,15,28,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 16px 28px; max-width: 1040px; margin:0 auto;
+  }
+  .brand{
+    font-family: var(--mono); font-weight:700; font-size:15px;
+    letter-spacing:0.02em; display:flex; align-items:center; gap:10px;
+  }
+  .brand .dot{
+    width:8px; height:8px; border-radius:50%; background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    animation: blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+  nav ul{ list-style:none; display:flex; gap: 28px; }
+  nav a{
+    font-family: var(--mono); font-size:12.5px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    transition: color 0.2s ease;
+    position:relative;
+  }
+  nav a:hover{ color: var(--cyan); }
+  .navToggle{ display:none; background:none; border:1px solid var(--line); color:var(--text); padding:8px 10px; border-radius:4px; font-family:var(--mono); }
+
+  @media (max-width: 720px){
+    nav ul{ display:none; }
+    .navToggle{ display:block; }
+    nav ul.open{
+      display:flex; flex-direction:column; gap:0;
+      position:absolute; top:60px; left:0; right:0;
+      background: var(--panel); border-bottom:1px solid var(--line);
+      padding: 8px 28px 20px;
+    }
+    nav ul.open li{ padding: 12px 0; border-bottom: 1px solid var(--line); }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 90px 0 70px;
+  }
+  .eyebrow{
+    font-family: var(--mono); font-size:12.5px; color: var(--cyan);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:'>'; color: var(--dim); }
+
+  h1{
+    font-family: var(--mono); font-weight:800;
+    font-size: clamp(32px, 5.4vw, 58px);
+    line-height:1.08; letter-spacing:-0.01em;
+    margin-bottom: 20px;
+  }
+  h1 .accent{ color: var(--cyan); }
+
+  .hero-sub{
+    font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom:34px;
+  }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+  .btn{
+    font-family: var(--mono); font-size:13px; font-weight:600;
+    padding: 13px 22px; border-radius:4px; letter-spacing:0.03em;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: all 0.2s ease; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{ background: var(--cyan); color: #06201D; }
+  .btn-primary:hover{ background:#6EE0D5; transform: translateY(-1px); }
+  .btn-ghost{ border-color: var(--line); color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--cyan); color: var(--cyan); }
+
+  /* terminal card */
+  .terminal{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow:hidden;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:8px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+  }
+  .terminal-bar span{ width:10px; height:10px; border-radius:50%; background: var(--line); }
+  .terminal-bar span:nth-child(1){ background:#F85149; opacity:0.6; }
+  .terminal-bar span:nth-child(2){ background:#D29922; opacity:0.6; }
+  .terminal-bar span:nth-child(3){ background:#58A6FF; opacity:0.6; }
+  .terminal-title{
+    margin-left:8px; font-family: var(--mono); font-size:11.5px; color: var(--dim);
+  }
+  .terminal-body{
+    padding: 22px 24px; font-family: var(--mono); font-size:13.5px; color: var(--muted);
+  }
+  .terminal-body .line{ margin-bottom:8px; }
+  .terminal-body .prompt{ color: var(--cyan); }
+  .terminal-body .ok{ color:#8FD19E; }
+  .terminal-body .cursor{
+    display:inline-block; width:8px; height:14px; background: var(--cyan);
+    margin-left:4px; vertical-align:middle;
+    animation: cursor 1s step-end infinite;
+  }
+  @keyframes cursor{ 50%{ opacity:0; } }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{ padding: 64px 0; border-top: 1px solid var(--line); }
+  .sec-head{ display:flex; align-items:baseline; gap:16px; margin-bottom: 40px; flex-wrap:wrap; }
+  .sec-index{ font-family: var(--mono); color: var(--dim); font-size:13px; }
+  .sec-title{ font-family: var(--mono); font-size: 26px; font-weight:700; letter-spacing:-0.01em; }
+  .sec-title .accent{ color: var(--cyan); }
+  .sec-line{ flex:1; height:1px; background: var(--line); min-width:40px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 1.3fr 1fr; gap: 48px;
+  }
+  @media (max-width: 780px){ .about-grid{ grid-template-columns: 1fr; } }
+  .about-text p{ color: var(--muted); margin-bottom:16px; font-size:15.5px; }
+  .about-text strong{ color: var(--text); font-weight:600; }
+
+  .status-panel{
+    background: var(--panel); border:1px solid var(--line); border-radius:8px; padding:22px;
+    font-family: var(--mono); font-size:13px;
+  }
+  .status-panel h3{ font-size:11px; color: var(--dim); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:16px; }
+  .status-row{ display:flex; justify-content:space-between; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .status-row:last-child{ border-bottom:none; }
+  .status-row .k{ color: var(--muted); }
+  .status-row .v{ color: var(--cyan); }
+  .status-row .v.amber{ color: var(--amber); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px;
+  }
+  @media (max-width: 640px){ .skills-grid{ grid-template-columns: 1fr; } }
+  .skill{ padding: 14px 0; }
+  .skill-top{ display:flex; justify-content:space-between; margin-bottom:8px; font-family: var(--mono); font-size:13px; }
+  .skill-top .name{ color: var(--text); }
+  .skill-top .lvl{ color: var(--dim); }
+  .meter{ height:6px; background: var(--panel-2); border-radius:3px; overflow:hidden; border:1px solid var(--line); }
+  .meter-fill{ height:100%; background: linear-gradient(90deg, var(--cyan-dim), var(--cyan)); border-radius:3px; }
+
+  /* ---------- EXPERIENCE (log style) ---------- */
+  .log{ border-left: 2px solid var(--line); margin-left: 6px; }
+  .log-entry{ position:relative; padding: 4px 0 34px 28px; }
+  .log-entry::before{
+    content:''; position:absolute; left:-7px; top:6px;
+    width:12px; height:12px; border-radius:50%;
+    background: var(--bg); border: 2px solid var(--cyan);
+  }
+  .log-meta{
+    font-family: var(--mono); font-size:11.5px; color: var(--dim);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;
+    display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+  }
+  .log-meta .tag{
+    background: var(--panel); border:1px solid var(--line); color: var(--cyan);
+    padding: 2px 8px; border-radius:3px; font-size:10.5px;
+  }
+  .log-role{ font-size:17px; font-weight:600; margin-bottom:4px; }
+  .log-org{ color: var(--muted); font-size:14px; margin-bottom:10px; }
+  .log-desc{ color: var(--muted); font-size:14.5px; max-width:600px; }
+  .log-desc ul{ margin-top:8px; padding-left:18px; }
+  .log-desc li{ margin-bottom:6px; }
+
+  /* ---------- PROJECTS (case files) ---------- */
+  .projects-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  @media (max-width: 900px){ .projects-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 600px){ .projects-grid{ grid-template-columns: 1fr; } }
+
+  .case-card{
+    background: var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding: 20px; display:flex; flex-direction:column; gap:12px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .case-card:hover{ border-color: var(--cyan-dim); transform: translateY(-3px); }
+  .case-top{ display:flex; justify-content:space-between; align-items:center; }
+  .case-id{ font-family: var(--mono); font-size:11px; color: var(--dim); }
+  .case-status{
+    font-family: var(--mono); font-size:10px; text-transform:uppercase; letter-spacing:0.06em;
+    padding: 3px 8px; border-radius:3px; border:1px solid var(--line); color: var(--amber);
+  }
+  .case-title{ font-size:16px; font-weight:600; }
+  .case-desc{ color: var(--muted); font-size:13.5px; flex:1; }
+  .case-stack{ display:flex; flex-wrap:wrap; gap:6px; }
+  .case-stack span{
+    font-family: var(--mono); font-size:10.5px; color: var(--cyan);
+    background: rgba(88,166,255,0.09); border:1px solid var(--cyan-dim);
+    padding: 3px 8px; border-radius:3px;
+  }
+  .case-link{
+    font-family: var(--mono); font-size:12px; color: var(--muted);
+    display:flex; align-items:center; gap:6px; margin-top:4px;
+  }
+  .case-card:hover .case-link{ color: var(--cyan); }
+
+  /* ---------- CONTACT / FOOTER CONSOLE ---------- */
+  .console{
+    background: var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding: 32px; font-family: var(--mono);
+  }
+  .console-head{ color: var(--dim); font-size:11.5px; text-transform:uppercase; letter-spacing:0.1em; margin-bottom:20px; }
+  .contact-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 14px 0; border-bottom: 1px solid var(--line); font-size:14px;
+  }
+  .contact-row:last-child{ border-bottom:none; }
+  .contact-row .k{ color: var(--muted); }
+  .contact-row a{ color: var(--cyan); }
+  .contact-row a:hover{ text-decoration: underline; }
+
+  footer{
+    padding: 30px 28px; text-align:center; color: var(--dim);
+    font-family: var(--mono); font-size:12px; border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <div class="brand"><span class="dot"></span> hassanrabya</div>
+    <button class="navToggle" id="navToggle">menu</button>
+    <nav><ul id="navList">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;">
+    <div class="eyebrow">status: active — monitoring</div>
+    <h1>Rabya Hassan<br><span class="accent">SOC Analyst</span> in training.</h1>
+    <p class="hero-sub">SOC L1 Intern @ ZTBL and cybersecurity student, focused on threat monitoring, SIEM tooling (Wazuh/Elastic), and vulnerability assessment.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View projects</a>
+      <a href="cv/Rabya_Hassan_CV.pdf" class="btn btn-ghost" id="cvBtn" target="_blank" rel="noopener">Download CV</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span></span><span></span><span></span>
+        <span class="terminal-title">rabya@soc-workstation ~ %</span>
+      </div>
+      <div class="terminal-body" id="termBody">
+        <div class="line"><span class="prompt">$</span> whoami</div>
+        <div class="line ok">rabya_hassan — soc_l1_intern, cybersecurity_student</div>
+        <div class="line"><span class="prompt">$</span> cat focus.txt</div>
+        <div class="line ok">threat_monitoring · wazuh/elastic · vulnerability_assessment</div>
+        <div class="line"><span class="prompt">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head">
+      <span class="sec-index">01</span>
+      <span class="sec-title">About <span class="accent">.</span></span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a cybersecurity student currently working as an <strong>L1 SOC Intern at ZTBL</strong>, where I spend my days triaging alerts, tuning detections, and learning how real security operations actually run — not just the theory.</p>
+        <p>My focus sits at the intersection of <strong>threat monitoring</strong> and <strong>vulnerability assessment</strong>: watching logs for what shouldn't be there, and testing systems before someone else does.</p>
+        <p>Outside of internship work, I practice on TryHackMe and build small tools and lab write-ups to keep sharpening both the offensive and defensive sides of security.</p>
+      </div>
+      <div class="status-panel">
+        <h3>// current_status.log</h3>
+        <div class="status-row"><span class="k">role</span><span class="v">SOC L1 Intern</span></div>
+        <div class="status-row"><span class="k">org</span><span class="v">ZTBL</span></div>
+        <div class="status-row"><span class="k">university</span><span class="v">Air University</span></div>
+        <div class="status-row"><span class="k">learning</span><span class="v amber">SOC Level 1 — TryHackMe</span></div>
+        <div class="status-row"><span class="k">certification</span><span class="v amber">CC (ISC2) — in progress</span></div>
+        <div class="status-row"><span class="k">availability</span><span class="v">Open to opportunities</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="sec-head">
+      <span class="sec-index">02</span>
+      <span class="sec-title">Skills <span class="accent">.</span></span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill">
+        <div class="skill-top"><span class="name">Threat Monitoring / SIEM</span><span class="lvl">proficient</span></div>
+        <div class="meter"><div class="meter-fill" style="width:80%;"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span class="name">Wazuh / Elastic Stack</span><span class="lvl">proficient</span></div>
+        <div class="meter"><div class="meter-fill" style="width:75%;"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span class="name">Vulnerability Assessment</span><span class="lvl">intermediate</span></div>
+        <div class="meter"><div class="meter-fill" style="width:65%;"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span class="name">Network Security Fundamentals</span><span class="lvl">intermediate</span></div>
+        <div class="meter"><div class="meter-fill" style="width:65%;"></div></div>
+      </div>
+      <div class="skill">
+        <div class="skill-top"><span class="name">Incident Response Basics</span><span class="lvl">developing</span></div>
+        <div class="meter"><div class="meter-fill" style="width:50%;"></div></div>
+      </div>
+    </div>
+    <p style="font-family:var(--mono); font-size:11.5px; color:var(--dim); margin-top:18px;">// edit levels in index.html — search "meter-fill" to adjust</p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head">
+      <span class="sec-index">03</span>
+      <span class="sec-title">Experience <span class="accent">.</span></span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="log">
+      <div class="log-entry">
+        <div class="log-meta"><span class="tag">current</span> Jul 2026 — Aug 2026</div>
+        <div class="log-role">SOC L1 Intern (Onsite)</div>
+        <div class="log-org">ZTBL (Zarai Taraqiati Bank Limited)</div>
+        <div class="log-desc">
+          <ul>
+            <li>Monitor and triage daily SIEM/IDS alerts across Wazuh and Elastic, escalating confirmed incidents per SOC playbooks.</li>
+            <li>Track vulnerability findings and incidents in Jira through remediation.</li>
+            <li>Collaborate with a blue team shift to investigate suspicious network activity and produce incident reports.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="log-entry">
+        <div class="log-meta"><span class="tag">education</span> ongoing</div>
+        <div class="log-role">BS Cybersecurity Student</div>
+        <div class="log-org">Air University</div>
+        <div class="log-desc">Coursework spanning Cryptography, Network Security, Operating Systems, and Information Assurance.</div>
+      </div>
+      <div class="log-entry">
+        <div class="log-meta"><span class="tag">in progress</span> expected Oct 2026</div>
+        <div class="log-role">SOC Level 1 Path</div>
+        <div class="log-org">TryHackMe — 30+ rooms completed</div>
+        <div class="log-desc">Working through the SOC Level 1 learning path — log analysis, SIEM fundamentals, and alert triage.</div>
+      </div>
+      <div class="log-entry">
+        <div class="log-meta"><span class="tag">in progress</span> expected Dec 2026</div>
+        <div class="log-role">Certified in Cybersecurity (CC)</div>
+        <div class="log-org">ISC2</div>
+        <div class="log-desc">Preparing for the ISC2 CC certification, covering security principles, access control, network security, and incident response.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head">
+      <span class="sec-index">04</span>
+      <span class="sec-title">Projects <span class="accent">.</span></span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="projects-grid">
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-001</span><span class="case-status">complete</span></div>
+        <div class="case-title">AES-128 — Memory-Optimized Cryptography</div>
+        <div class="case-desc">Implemented AES-128 from scratch in C++, comparing a baseline build against memory-optimized versions (on-the-fly S-box, on-demand key schedule). Achieved an 89.3% memory reduction, benchmarked the space-time trade-off, and verified output against the NIST AES-128 test vector.</div>
+        <div class="case-stack"><span>C++</span><span>Cryptography</span><span>GF(2^8)</span><span>Benchmarking</span></div>
+        <a href="reports/aes-memory-optimization.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-002</span><span class="case-status">complete</span></div>
+        <div class="case-title">Snort IDS — Evaluation + ML Enhancement</div>
+        <div class="case-desc">Critical evaluation of Snort's architecture, strengths, and limitations — including alert fatigue and its zero-day blind spot — with a proposed hybrid ML anomaly-detection layer for adaptive rule generation and false-positive suppression.</div>
+        <div class="case-stack"><span>Snort</span><span>IDS/IPS</span><span>Network Security</span></div>
+        <a href="reports/snort-ids-evaluation.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-003</span><span class="case-status">complete</span></div>
+        <div class="case-title">AWS IAM — Identity & Access Management</div>
+        <div class="case-desc">Configured IAM users and groups with least-privilege policies on AWS, enabled MFA for account security, and set up a custom password policy to enforce stronger authentication standards.</div>
+        <div class="case-stack"><span>AWS IAM</span><span>Cloud Security</span><span>MFA</span></div>
+        <a href="reports/iam-on-aws.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-004</span><span class="case-status">complete</span></div>
+        <div class="case-title">Network Scanning & Traffic Analysis</div>
+        <div class="case-desc">Used Nmap for port and service discovery and Wireshark for live packet capture, applying DNS/HTTP/TCP filters to analyze traffic flow. Documented findings on exposed services and unencrypted data, with prevention recommendations.</div>
+        <div class="case-stack"><span>Nmap</span><span>Wireshark</span><span>Kali Linux</span></div>
+        <a href="reports/network-scanning-traffic-analysis.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-005</span><span class="case-status">complete</span></div>
+        <div class="case-title">Enterprise VLAN Network — GNS3 Simulation</div>
+        <div class="case-desc">Designed and configured an 8-VLAN network in GNS3 with router-on-a-stick inter-VLAN routing and trunked switches, then validated full connectivity across all subnets with ping testing.</div>
+        <div class="case-stack"><span>GNS3</span><span>Cisco IOS</span><span>VLANs</span><span>Routing</span></div>
+        <a href="reports/network-gns3-wireshark.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-006</span><span class="case-status">complete</span></div>
+        <div class="case-title">Windows 11 System Hardening</div>
+        <div class="case-desc">Hardened a Windows 11 endpoint via Local Security Policy — password and account lockout rules, audit logging, least-privilege user rights, and security options — validated through Event Viewer testing and mapped to NIST SP 800-53 principles.</div>
+        <div class="case-stack"><span>Windows Security</span><span>secpol.msc</span><span>NIST 800-53</span></div>
+        <a href="reports/system-hardening-windows11.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-007</span><span class="case-status">complete</span></div>
+        <div class="case-title">ELK Stack — Secured 2-Node Cluster</div>
+        <div class="case-desc">Deployed a TLS-secured, two-node Elasticsearch cluster with Kibana and Logstash. Covers CA/certificate generation and distribution, encrypted transport and HTTP layers, user password rotation, and a Logstash pipeline shipping syslog data into Elasticsearch for analysis in Kibana.</div>
+        <div class="case-stack"><span>Elasticsearch</span><span>Kibana</span><span>Logstash</span><span>TLS</span></div>
+        <a href="reports/elk-stack-setup-guide.pdf" class="case-link" target="_blank" rel="noopener">→ view guide (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-008</span><span class="case-status">complete</span></div>
+        <div class="case-title">SOC Home Lab</div>
+        <div class="case-desc">Built a virtualized SOC environment in VirtualBox with HIDS detection pipelines, correlating Wazuh and Elastic alerts for end-to-end incident analysis.</div>
+        <div class="case-stack"><span>Wazuh</span><span>Elastic</span><span>VirtualBox</span></div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-009</span><span class="case-status">complete</span></div>
+        <div class="case-title">Phishing Email Investigation — Header & Auth Analysis</div>
+        <div class="case-desc">Full SOC L1-style triage of a suspicious marketing email: parsed raw headers via MXToolbox, verified SPF/DKIM/DMARC alignment, cross-checked From/Reply-To/Return-Path, and traced sending infrastructure and embedded URLs to reach a documented true-negative determination — plus a side-by-side of what would flip the verdict to phishing.</div>
+        <div class="case-stack"><span>Email Headers</span><span>SPF/DKIM/DMARC</span><span>MXToolbox</span></div>
+        <a href="reports/email-phishing-investigation.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-010</span><span class="case-status">complete</span></div>
+        <div class="case-title">Reconnaissance — Passive & Active</div>
+        <div class="case-desc">Performed passive OSINT, WHOIS, and DNS reconnaissance alongside active Nmap scanning to profile target infrastructure and document attack surface.</div>
+        <div class="case-stack"><span>Nmap</span><span>theHarvester</span><span>Shodan</span><span>Maltego</span></div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-011</span><span class="case-status">complete</span></div>
+        <div class="case-title">OWASP Top 10 — 17 Hands-On Vulnerability Labs</div>
+        <div class="case-desc">Solved 17 PortSwigger Web Security Academy labs spanning information disclosure (error messages, debug pages, backup files, version control history), JWT authentication bypass (unverified/flawed signatures, weak keys, jwk/kid header injection, algorithm confusion), and business logic flaws (client-side trust, negative-quantity abuse, coupon logic, integer overflow) — each with reproduction steps, evidence, and remediation.</div>
+        <div class="case-stack"><span>PortSwigger Academy</span><span>Burp Suite</span><span>JWT Editor</span></div>
+        <a href="reports/owasp-top10-labs.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+      <div class="case-card">
+        <div class="case-top"><span class="case-id">CASE-012</span><span class="case-status">complete</span></div>
+        <div class="case-title">Removable Media Detection — Wazuh SIEM</div>
+        <div class="case-desc">Deployed Wazuh manager + agent end-to-end, enabled Windows PnP audit logging, and authored a custom XML detection rule matching Event ID 6416 against the USBSTOR service to fire real-time alerts on USB mass-storage insertion — verified live with a physical device and mapped to NIST 800-53 / ISO 27001 controls.</div>
+        <div class="case-stack"><span>Wazuh</span><span>Windows Event Logs</span><span>SIEM Rules</span></div>
+        <a href="reports/removable-media-detection-wazuh.pdf" class="case-link" target="_blank" rel="noopener">→ view report (PDF)</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head">
+      <span class="sec-index">05</span>
+      <span class="sec-title">Contact <span class="accent">.</span></span>
+      <span class="sec-line"></span>
+    </div>
+    <div class="console">
+      <div class="console-head">// reach_me.cfg</div>
+      <div class="contact-row"><span class="k">email</span><a href="mailto:hassanrabya90@gmail.com">hassanrabya90@gmail.com</a></div>
+      <div class="contact-row"><span class="k">linkedin</span><a href="https://linkedin.com/in/rabya-hassan" target="_blank" rel="noopener">linkedin.com/in/rabya-hassan</a></div>
+      <div class="contact-row"><span class="k">tryhackme</span><a href="https://tryhackme.com/p/headerfile." target="_blank" rel="noopener">tryhackme.com/p/headerfile</a></div>
+      <div class="contact-row"><span class="k">github</span><a href="https://github.com/hassanrabya" target="_blank" rel="noopener">github.com/hassanrabya</a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  built by rabya hassan · updated 2026
+</footer>
+
+<script>
+  const toggle = document.getElementById('navToggle');
+  const list = document.getElementById('navList');
+  toggle.addEventListener('click', () => list.classList.toggle('open'));
+  list.querySelectorAll('a').forEach(a => a.addEventListener('click', () => list.classList.remove('open')));
+</script>
+
+</body>
+</html>
